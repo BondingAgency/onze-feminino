@@ -252,6 +252,11 @@ function jogosAll(mode, cf) {
   ${comps.length > 1 ? `<div class="filt">${[['', 'Todas'], ...(favc.length ? [['fav', '★ Favoritos']] : []), ...(fol.length ? [['minha', '★ A minha equipa']] : []), ...favOrder(comps).map((c) => [c.id, compShort(c)])].map(([id, l]) => `<button class="pill ${id === cf ? 'on' : ''}" data-go="#/jogos/${mode}/${id}">${esc(l)}</button>`).join('')}</div>` : ''}${body}`;
 }
 
+function motmPh(c, mo) {
+  const p = ((c.teams.find((t) => t.id === mo.team) || {}).squad || []).find((x) => x.name === mo.name);
+  return p && p.ph ? `<span class="pph"><b>${esc(pinit(mo.name))}</b><img src="jogadoras/${esc(p.ph)}" alt="" onerror="this.remove()"></span>` : '';
+}
+
 function noticia(id) {
   const x = (DB.news || []).find((n) => n.id === id);
   if (!x) { noticias(); return; }
@@ -370,7 +375,7 @@ function jogo(cid, mid) {
   if (MOTM_COMPS.includes(c.id)) {
     const mo = m.motm;
     h += `<h2>Mulher do jogo</h2>` + (mo && mo.name
-      ? `<div class="motm">${mo.team ? CREST(c, mo.team, 48) : ''}<div><div class="mn">${esc(mo.name)}</div><div class="ms">${mo.team ? esc(tname(c, mo.team)) : ''}${mo.note ? ' · ' + esc(mo.note) : ''}</div></div><div class="mstar">★</div></div>`
+      ? `<div class="motm">${motmPh(c, mo) || (mo.team ? CREST(c, mo.team, 48) : '')}<div><div class="mn">${esc(mo.name)}</div><div class="ms">${mo.team ? esc(tname(c, mo.team)) : ''}${mo.note ? ' · ' + esc(mo.note) : ''}</div></div><div class="mstar">★</div></div>`
       : `<div class="empty sm">${done ? 'A Mulher do jogo ainda não foi indicada.' : 'Conhecida no final do jogo.'}</div>`);
   }
 
