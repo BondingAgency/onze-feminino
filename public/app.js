@@ -366,7 +366,7 @@ function jogo(cid, mid) {
   const meta = [c.name, c.phase && m.serie ? `${c.phase} · ${m.serie}` : m.serie, roundName(c, m.round)].filter(Boolean).map(esc).join(' · ');
   const when = [m.date ? fmtDate(m.date) : 'Data por definir', m.time, m.venue].filter(Boolean).map(esc).join(' · ');
   let h = `<a class="back" href="#/c/${c.id}/jogos/${m.round}">‹ ${esc(roundName(c, m.round))}</a>
-  <div class="hero mh">${done ? `<button class="shico" data-share="${esc(c.id)}|${esc(m.id)}" type="button" aria-label="Partilhar jogo" title="Partilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>` : ''}<div class="hk">${meta}</div>
+  <div class="hero mh">${done || m.date ? `<button class="shico" data-share="${esc(c.id)}|${esc(m.id)}" type="button" aria-label="Partilhar jogo" title="Partilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>` : ''}<div class="hk">${meta}</div>
   <div class="hm">${side(m.home)}<div class="hc"><div class="hs">${done ? `${m.hg}–${m.ag}` : esc(m.time || '--:--')}</div><div class="hd"><span class="stt ${done ? 'fin' : ''}">${done ? 'Terminado' : 'Por jogar'}</span></div>${m.pen ? `<div class="hd" style="margin-top:6px">g.p. ${m.pen[0]}–${m.pen[1]}</div>` : ''}</div>${side(m.away)}</div>
   <div class="hd mw">${when}</div></div>`;
 
@@ -765,7 +765,7 @@ function datePill(S, y) {
   const { cx, W, m } = S, dt = m.date ? new Date(m.date + 'T12:00') : null;
   if (!dt) return;
   const wd = dt.toLocaleDateString('pt-PT', { weekday: 'long' }).toUpperCase(), mon = dt.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '').toUpperCase();
-  const a = `${wd} ${dt.getDate()} ${mon}`, tm = m.time || '', sep = '   ·   ';
+  const a = `${wd} ${dt.getDate()} ${mon}`, tm = S.pre ? '' : m.time || '', sep = '   ·   ';
   cx.font = sFont(700, 28); const wa = cx.measureText(a).width; cx.font = sFont(800, 28); const ws = tm ? cx.measureText(sep + tm).width : 0;
   const w = wa + ws + 64, x0 = W / 2 - w / 2;
   rr(cx, x0, y, w, 60, 30); cx.fillStyle = S.light ? 'rgba(21,19,107,.08)' : 'rgba(255,255,255,.12)'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = S.light ? 'rgba(21,19,107,.3)' : 'rgba(255,255,255,.45)'; cx.stroke();
@@ -773,7 +773,7 @@ function datePill(S, y) {
   if (tm) { cx.fillStyle = S.mc; cx.font = sFont(800, 28); cx.fillText(sep + tm, x0 + 32 + wa, y + 41); }
 }
 function statusPill(S, y) {
-  const { cx, W, m } = S, t = 'TERMINADO' + (m.pen ? `  ·  G.P. ${m.pen[0]}–${m.pen[1]}` : '');
+  const { cx, W, m } = S, t = S.pre ? 'PRÓXIMO JOGO' : 'TERMINADO' + (m.pen ? `  ·  G.P. ${m.pen[0]}–${m.pen[1]}` : '');
   cx.font = sFont(800, 28); const w = cx.measureText(t).width + 64, x0 = W / 2 - w / 2;
   rr(cx, x0, y, w, 60, 30); cx.fillStyle = S.light ? '#15136B' : '#fff'; cx.fill();
   cx.fillStyle = S.light ? '#fff' : '#15136B'; cx.textAlign = 'center'; cx.fillText(t, W / 2, y + 41);
@@ -824,7 +824,7 @@ async function drawShare(c, m, fmt, opt) {
     hl: goalLines(m, 'home'), al: goalLines(m, 'away'),
     hn: sname(c, m.home), an: sname(c, m.away), hf: tname(c, m.home), af: tname(c, m.away),
     sub: [c.phase && m.serie ? `${c.phase} · ${m.serie}` : m.serie, roundName(c, m.round)].filter(Boolean).join(' · '),
-    sc: `${m.hg}–${m.ag}`,
+    pre: !played(m), sc: played(m) ? `${m.hg}–${m.ag}` : m.time || 'vs',
   };
   S.rects = []; S.rec = false;
   const _ft = cx.fillText.bind(cx), _di = cx.drawImage.bind(cx);
@@ -873,7 +873,7 @@ async function openShare(cid, mid) {
   document.body.appendChild(box); document.body.classList.add('shopen');
   const note = () => {};
   const close = () => { box.remove(); document.body.classList.remove('shopen'); };
-  const name = () => `onze-feminino-${sname(c, m.home)}-${m.hg}-${m.ag}-${sname(c, m.away)}-${fmt}.png`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.-]+/g, '-');
+  const name = () => `onze-feminino-${sname(c, m.home)}-${played(m) ? m.hg + '-' + m.ag : 'horario'}-${sname(c, m.away)}-${fmt}.png`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.-]+/g, '-');
   const blobOf = () => new Promise((r) => cv.toBlob(r, 'image/png'));
   const paint = () => {   // pré-visualização; as linhas da zona segura só aparecem aqui, nunca na imagem final
     const pv = box.querySelector('canvas'), x = pv.getContext('2d'); pv.width = cv.width; pv.height = cv.height; x.drawImage(cv, 0, 0);
@@ -897,7 +897,7 @@ async function openShare(cid, mid) {
     const a = e.target.closest('[data-a]'); if (!a || !cv) return;
     const blob = await blobOf(), file = new File([blob], name(), { type: 'image/png' });
     if (a.dataset.a === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Onze Feminino', text: `${tname(c, m.home)} ${m.hg}–${m.ag} ${tname(c, m.away)}` }); } catch {}
+      try { await navigator.share({ files: [file], title: 'Onze Feminino', text: played(m) ? `${tname(c, m.home)} ${m.hg}–${m.ag} ${tname(c, m.away)}` : `${tname(c, m.home)} - ${tname(c, m.away)} · ${fmtDate(m.date)}${m.time ? ' · ' + m.time : ''}` }); } catch {}
       return;
     }
     const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name(); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
