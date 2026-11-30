@@ -17,7 +17,9 @@ const todayStr = () => new Date().toISOString().slice(0, 10);
 const tname = (c, id) => (c.teams.find((t) => t.id === id) || { name: '?' }).name;
 const sname = (c, id) => { const t = c.teams.find((x) => x.id === id); return t ? t.short || t.name : '?'; };
 
-const crestSrc = (id) => 'clubes/' + id.replace(/-b$/, '') + '.png';
+// sem emblemas de clubes (retirados a 30/11/2026): cada clube mostra as iniciais.
+// Para voltar a ter um emblema, só com ficheiro e autorização do clube, com o crédito em creditos.json.
+const crestSrc = () => '';
 const CREST = (c, id, s = 34) => { const n = tname(c, id), src = crestSrc(id); return `<span class="cr" style="--s:${s}px;background:${colorOf(id)}"><b>${esc(initials(n))}</b>${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
 
 const roundName = (c, r) => (c && c.rounds && c.rounds[r]) || `Jornada ${r}`;
@@ -664,7 +666,7 @@ async function paintRings() {
 }
 
 // ===== Imagem de partilha do jogo (tipo Strava): resultado, emblemas e marcadoras =====
-const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const loadImg = (src) => new Promise((res) => { if (!src) { res(null); return; } const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 function fitText(cx, text, maxW, size, weight) {
   let s = size; cx.font = `${weight} ${s}px ArchivoV, system-ui, sans-serif`;
   while (cx.measureText(text).width > maxW && s > 18) { s -= 2; cx.font = `${weight} ${s}px ArchivoV, system-ui, sans-serif`; }

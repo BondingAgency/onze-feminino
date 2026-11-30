@@ -20,4 +20,4 @@ function standings(comp) {
 
 const COLORS = ['#ff7a0a', '#15136b', '#ff3b0f', '#3b37c9', '#e86a00', '#6b6bd6'];
 const colorOf = (id) => COLORS[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % COLORS.length];
-const initials = (n) => n.replace(/\b(SC|CF|FC|GD|AD|CD|UD|SL|SG|CS|ACD|CP)\b/gi, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || n.slice(0, 2).toUpperCase();
+const initials = (n) => n.replace(/\b(SC|CF|FC|GD|AD|CD|UD|SL|SG|CS|ACD|CP)\b/gi, '').trim().split(/\s+/).filter((w) => /^[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || n.slice(0, 2).toUpperCase();
