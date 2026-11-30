@@ -469,3 +469,19 @@ html,body{overscroll-behavior-y:contain}
 a.match.novo{position:relative;outline:2px solid var(--acc);outline-offset:-2px;animation:ptrNovo .45s cubic-bezier(.2,.8,.2,1)}
 a.match.novo::after{content:'agora mesmo';position:absolute;top:0;right:18px;padding:1px 9px 3px;border-radius:0 0 8px 8px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;line-height:1.3}
 @keyframes ptrNovo{from{transform:translateY(-10px);opacity:0}}
+
+/* menos opções à vista */
+details.gr{margin:0 0 8px}
+details.gr>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);font-weight:700;cursor:pointer}
+details.gr>summary::-webkit-details-marker{display:none}
+details.gr>summary small{margin-left:auto;color:var(--mu);font-weight:600;font-size:13px}
+details.gr>summary i{width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin:-4px 3px 0 4px;transition:transform .2s}
+details.gr[open]>summary i{transform:rotate(225deg);margin-top:4px}
+details.gr>.grc{padding:2px 0 10px}
+.vermais{display:block;width:100%;min-height:50px;margin:18px 0 0;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px}
+.shdots .mais{display:none}
+.shdots.abre .mais{display:revert}
+.shdots.abre [data-mais]{display:none}
+.dot-mais{display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:600;line-height:1;background:rgba(255,255,255,.1);color:#fff}
+.compw .comp{padding-right:20px}
+.compw .comp>div:not(.go){padding-right:44px;min-width:0}
