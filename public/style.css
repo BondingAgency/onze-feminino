@@ -59,6 +59,7 @@ html{
  --barra-fundo:rgba(255,255,255,.88); --barra-sombra:0 10px 30px rgba(16,18,58,.14); --barra-texto:var(--ref-cinza-500);
  --barra-escolhido-texto:var(--ref-branco); --barra-escolhido-fundo:var(--ref-azul-marca);
  color-scheme:light}
+html[data-theme=light]{--barra-indicador:var(--ref-azul-marca)}
 html[data-theme=dark]{
  --cor-fundo:var(--ref-azul-950); --cor-superficie:var(--ref-azul-850); --cor-superficie-2:var(--ref-azul-800);
  --cor-texto:var(--ref-gelo-50); --cor-texto-suave:var(--ref-cinza-400); --cor-linha:rgba(255,255,255,.07); --cor-placa:rgba(255,255,255,.95);
@@ -75,6 +76,7 @@ html[data-theme=dark]{
 
 /* 3) Componente: o que se muda para ajustar uma peça sem mexer nas outras */
 :root{
+ --barra-indicador:var(--cor-acao);
  --botao-raio:var(--raio-4); --botao-letra:var(--letra-4);
  --cartao-raio:var(--raio-5);
  --janela-fundo:var(--ref-azul-900); --janela-texto-suave:var(--ref-cinza-300);
@@ -83,7 +85,7 @@ html[data-theme=dark]{
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--cor-fundo);color:var(--cor-texto);font:15px/1.45 var(--letra-familia);font-stretch:100%;
- font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;padding-bottom:110px;min-height:100vh}
+ font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));min-height:100vh}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--cor-foco);outline-offset:2px}
@@ -111,14 +113,25 @@ header.top .rt{display:flex;align-items:center;gap:8px}
 .btn.txt{background:transparent;box-shadow:none;color:var(--cor-ligacao)}
 .btn.all{display:flex;margin-top:10px}
 
-/* barra de baixo */
-nav.bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:6;display:flex;padding:6px;border-radius:var(--raio-6);background:var(--barra-fundo);
- backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--barra-sombra)}
-nav.bar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:var(--raio-5);font-size:var(--letra-1);font-weight:600;color:var(--barra-texto)}
+/* barra de baixo: encostada ao fundo, nomes sempre à vista e um traço que desliza até ao separador escolhido */
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;--i:0;--margem:max(var(--espaco-1),calc((100% - 520px)/2));
+ padding:0 var(--margem) env(safe-area-inset-bottom,0px);background:var(--barra-fundo);border-top:1px solid var(--cor-linha);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+nav.bar::before{content:'';position:absolute;top:-1px;width:28px;height:3px;border-radius:0 0 var(--raio-1) var(--raio-1);background:var(--barra-indicador);
+ left:calc(var(--margem) + (100% - 2*var(--margem))*(var(--i) + .5)/5 - 14px);opacity:0;
+ transition:left .36s cubic-bezier(.3,.9,.3,1),opacity .2s}
+nav.bar:has(a.on)::before{opacity:1}
+nav.bar:has(a:nth-child(2).on){--i:1}
+nav.bar:has(a:nth-child(3).on){--i:2}
+nav.bar:has(a:nth-child(4).on){--i:3}
+nav.bar:has(a:nth-child(5).on){--i:4}
+nav.bar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--espaco-1);height:60px;
+ font-size:var(--letra-1);font-weight:600;color:var(--barra-texto);-webkit-tap-highlight-color:transparent;transition:color .25s}
 nav.bar a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-nav.bar svg{width:21px;height:21px}
-nav.bar a.on{color:var(--barra-escolhido-texto);background:var(--barra-escolhido-fundo)}
-@media(min-width:560px){nav.bar{left:50%;right:auto;transform:translateX(-50%);width:520px}}
+nav.bar svg{width:22px;height:22px;transition:transform .15s}
+nav.bar a.on{color:var(--barra-indicador);font-weight:700}
+nav.bar a:active svg{transform:scale(.9)}
+@media(max-width:350px){nav.bar{--margem:0px}nav.bar a{font-size:10px;letter-spacing:-.02em}}
 .hnav{display:none}
 
 /* emblemas */
@@ -567,16 +580,6 @@ a.match.novo::after{content:'agora mesmo';position:absolute;top:0;right:18px;pad
 .nart .nmeta{margin:10px 0 16px}
 .nart .ns{color:var(--cor-texto-suave);font-size:var(--letra-5);line-height:1.5;margin:0}
 
-/* ===== Barra de baixo que se expande: só o separador escolhido mostra o nome ===== */
-nav.bar a{flex:1 1 0;flex-direction:row;justify-content:center;gap:0;height:48px;padding:0;border:1px solid transparent;border-radius:var(--raio-pilula);font-size:var(--letra-3);font-weight:700;-webkit-tap-highlight-color:transparent;
- transition:flex-grow .38s cubic-bezier(.3,.9,.3,1),background-color .25s,border-color .25s,color .25s}
-nav.bar a svg{flex:none;width:22px;height:22px}
-nav.bar a span{max-width:0;margin-left:0;opacity:0;overflow:hidden;text-overflow:clip;white-space:nowrap;transition:max-width .38s cubic-bezier(.3,.9,.3,1),margin-left .38s cubic-bezier(.3,.9,.3,1),opacity .2s}
-nav.bar a.on{flex-grow:2.7;color:var(--cor-acao);background:color-mix(in srgb,var(--cor-acao) 17%,transparent);border-color:color-mix(in srgb,var(--cor-acao) 38%,transparent)}
-nav.bar a.on span{max-width:96px;margin-left:7px;opacity:1;transition:max-width .38s cubic-bezier(.3,.9,.3,1),margin-left .38s cubic-bezier(.3,.9,.3,1),opacity .25s .1s}
-nav.bar a:active{background:color-mix(in srgb,var(--cor-texto) 9%,transparent)}
-html[data-theme=light] nav.bar a.on{color:var(--barra-escolhido-fundo);background:color-mix(in srgb,var(--barra-escolhido-fundo) 11%,transparent);border-color:color-mix(in srgb,var(--barra-escolhido-fundo) 24%,transparent)}
-@media(max-width:350px){nav.bar{left:8px;right:8px}nav.bar a{font-size:var(--letra-2)}nav.bar a.on span{margin-left:5px}}
 
 /* ===== Estados: iguais em todas as peças em que se toca =====
    Variantes (principal, secundário, discreto) dizem o que a peça é.
