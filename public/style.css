@@ -448,3 +448,24 @@ html[data-theme=light] .hdots i{background:rgba(21,19,107,.25)}
 .nart .ns{color:var(--mu);font-size:15px;line-height:1.5;margin:0}
 
 .motm .pph{width:56px;height:56px;font-size:18px}
+
+/* puxar para atualizar */
+html,body{overscroll-behavior-y:contain}
+.ptr{height:0;overflow:hidden;position:relative;color:var(--mu);font-size:14px;font-weight:600}
+.ptr.anim{transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.ptr-in{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ptr-ic{width:20px;height:20px;display:grid;place-items:center}
+.ptr-ic>*{grid-area:1/1;width:20px;height:20px}
+.ptr .ar{transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s}
+.ptr .sp,.ptr .ok{display:none}
+.ptr .sp{width:18px;height:18px;border-radius:50%;border:2.4px solid color-mix(in srgb,var(--acc) 28%,transparent);border-top-color:var(--acc);animation:ptrRoda .7s linear infinite}
+.ptr[data-e=pronto]{color:var(--tx)}
+.ptr[data-e=pronto] .ar{transform:rotate(180deg);color:var(--acc)}
+.ptr[data-e=carrega] .ar,.ptr[data-e=feito] .ar{display:none}
+.ptr[data-e=carrega] .sp{display:block}
+.ptr[data-e=feito] .ok{display:block;color:var(--acc)}
+.ptr[data-e=erro] .ar{display:none}
+@keyframes ptrRoda{to{transform:rotate(360deg)}}
+a.match.novo{position:relative;outline:2px solid var(--acc);outline-offset:-2px;animation:ptrNovo .45s cubic-bezier(.2,.8,.2,1)}
+a.match.novo::after{content:'agora mesmo';position:absolute;top:0;right:18px;padding:1px 9px 3px;border-radius:0 0 8px 8px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;line-height:1.3}
+@keyframes ptrNovo{from{transform:translateY(-10px);opacity:0}}

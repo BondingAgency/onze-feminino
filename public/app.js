@@ -494,7 +494,70 @@ async function load() {
   try { DB = await (await fetch('/api/data', { cache: 'no-store' })).json(); } catch { app.innerHTML = '<div class="empty">Não foi possível carregar os dados.</div>'; return; }
   route();
 }
-document.getElementById('refresh').onclick = load;
+// ===== Puxar para atualizar, com a seta que vira =====
+const PTR = document.getElementById('ptr'), PTR_TXT = PTR.querySelector('span');
+const PTR_LIMITE = 64, PTR_ALTURA = 56;
+const PTR_FRASES = { puxa: 'Puxa para atualizar', pronto: 'Larga para atualizar', carrega: 'A atualizar…', feito: 'Atualizado agora mesmo', erro: 'Não foi possível atualizar' };
+let ptrBusy = false, ptrG = null;
+function ptrSet(estado, altura, suave) {
+  PTR.classList.toggle('anim', !!suave);
+  if (PTR.dataset.e !== estado) { PTR.dataset.e = estado; PTR_TXT.textContent = PTR_FRASES[estado] || ''; }
+  PTR.style.height = altura + 'px';
+}
+// o que mudou em cada jogo (resultado, dia, hora ou marcadoras), para o destacar depois de atualizar
+const jogosAssim = () => new Map((DB ? DB.competitions : []).flatMap((c) => c.matches.map((m) => [`#/c/${c.id}/jogo/${m.id}`, JSON.stringify([m.date, m.time, m.hg, m.ag, (m.goals || []).length])])));
+async function refresh() {
+  if (ptrBusy) return;
+  if (!DB) return load();
+  ptrBusy = true; ptrSet('carrega', PTR_ALTURA, true);
+  const antes = jogosAssim();
+  try {
+    const ctl = new AbortController(), fim = setTimeout(() => ctl.abort(), 10000);
+    const [novo] = await Promise.all([
+      fetch('/api/data', { cache: 'no-store', signal: ctl.signal }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      new Promise((r) => setTimeout(r, 700)),   // tempo mínimo para se perceber que atualizou
+    ]);
+    clearTimeout(fim);
+    DB = novo;
+    const y = window.scrollY; route(); window.scrollTo(0, y);
+    const depois = jogosAssim();
+    const mudou = [...depois].filter(([k, v]) => antes.get(k) !== v).map(([k]) => k);
+    mudou.forEach((k) => app.querySelectorAll(`a.match[href="${k}"]`).forEach((el) => { el.classList.add('novo'); setTimeout(() => el.classList.remove('novo'), 6000); }));
+    ptrSet('feito', PTR_ALTURA, true);
+    await new Promise((r) => setTimeout(r, 1200));
+  } catch {
+    ptrSet('erro', PTR_ALTURA, true);
+    await new Promise((r) => setTimeout(r, 2200));
+  }
+  ptrSet(PTR.dataset.e, 0, true);
+  ptrBusy = false;
+}
+document.addEventListener('touchstart', (e) => {
+  const livre = !ptrBusy && e.touches.length === 1 && window.scrollY <= 0 && !document.body.classList.contains('shopen') && !(e.target.closest && e.target.closest('.inst,#splash,nav.bar'));
+  ptrG = livre ? { x: e.touches[0].clientX, y: e.touches[0].clientY, ativo: false, d: 0 } : null;
+}, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!ptrG) return;
+  const dx = e.touches[0].clientX - ptrG.x, dy = e.touches[0].clientY - ptrG.y;
+  if (!ptrG.ativo) {
+    if (e.touches.length > 1 || dy < -6 || (Math.abs(dx) > 10 && Math.abs(dx) > dy)) { ptrG = null; return; }
+    if (dy < 8 || dy < Math.abs(dx) * 1.2 || window.scrollY > 0) return;
+    ptrG.ativo = true;
+  }
+  if (e.cancelable) e.preventDefault();
+  ptrG.d = Math.max(0, Math.min(112, (dy - 8) * 0.5));   // resistência, como numa app do telemóvel
+  const pronto = ptrG.d >= PTR_LIMITE;
+  if (pronto && PTR.dataset.e !== 'pronto' && navigator.vibrate) { try { navigator.vibrate(10); } catch {} }
+  ptrSet(pronto ? 'pronto' : 'puxa', ptrG.d, false);
+}, { passive: false });
+function ptrLarga(cancelado) {
+  const g = ptrG; ptrG = null;
+  if (!g || !g.ativo) return;
+  if (!cancelado && g.d >= PTR_LIMITE) refresh(); else ptrSet(PTR.dataset.e, 0, true);
+}
+document.addEventListener('touchend', () => ptrLarga(false), { passive: true });
+document.addEventListener('touchcancel', () => ptrLarga(true), { passive: true });
+document.getElementById('refresh').onclick = refresh;
 const navStack = [location.hash || '#/'], scrollMem = {};
 window.addEventListener('hashchange', (e) => {
   const prev = navStack[navStack.length - 1];
