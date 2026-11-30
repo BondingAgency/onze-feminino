@@ -12,7 +12,7 @@ Abre `http://localhost:3000`. Não tem dependências, só precisa de Node.
 ## Estrutura
 - `public/`: a app (HTML, CSS e JS).
 - `data/data.json`: competições, equipas, jogos e classificações.
-- `public/ligas`, `public/fotos`: logótipos das competições e fotos (os clubes aparecem com as iniciais). A origem de cada imagem está em `public/creditos.json`.
+- `public/clubes`, `public/ligas`, `public/fotos`: emblemas e fotos. A origem de cada imagem está em `public/creditos.json`.
 
 ## Dados
 Lidos à mão a partir de fontes públicas (Flashscore, publicações de clubes e da 2.ª Liga no Instagram) e verificados antes de gravar.
