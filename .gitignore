@@ -18,3 +18,7 @@ public/marca/*
 !public/marca/favicon-32.png
 # Gerado no build do Netlify
 public/data.json
+
+# Design system (identidade): fica só no computador
+public/sistema.html
+DESIGN-SYSTEM.md
