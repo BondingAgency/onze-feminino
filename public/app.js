@@ -74,22 +74,6 @@ function byComp(items, noDate) {
   return groups.map((g) => `<a class="cgh" href="#/c/${g.c.id}">${EMB(20, g.c.id)}<span>${esc(compShort(g.c))}</span>${g.serie ? `<span class="cgs">${esc(g.serie)}</span>` : ''}</a>${g.ms.map((m) => matchCard(g.c, { ...m, serie: undefined }, false, noDate)).join('')}`).join('');
 }
 
-// Menos opções à vista: grupos que se abrem com um toque (lembra-se do que ficou aberto)
-const abertos = new Map();
-const grupo = (k, aberto, cabeca, corpo) => `<details class="gr" data-k="${k}" ${(abertos.has(k) ? abertos.get(k) : aberto) ? 'open' : ''}><summary>${cabeca}<i aria-hidden="true"></i></summary><div class="grc">${corpo}</div></details>`;
-document.addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details.gr')) abertos.set(e.target.dataset.k, e.target.open); }, true);
-const nJogos = (n) => `${n} ${n === 1 ? 'jogo' : 'jogos'}`;
-// uma linha por competição; só a primeira (a favorita, se houver) vem aberta
-function porCompeticao(prefixo, items) {
-  const comps = favOrder(DB.competitions).filter((c) => items.some((x) => x.c === c));
-  return comps.map((c, i) => {
-    const ms = items.filter((x) => x.c === c).map((x) => x.m);
-    const series = [...new Set(ms.map((m) => m.serie || ''))].sort((a, b) => a.localeCompare(b, 'pt'));
-    const corpo = series.map((sr) => `${sr ? `<div class="dh">${esc(sr)}</div>` : ''}${ms.filter((m) => (m.serie || '') === sr).map((m) => matchCard(c, { ...m, serie: undefined })).join('')}`).join('');
-    return grupo(`${prefixo}:${c.id}`, i === 0, `${EMB(26, c.id)}<span>${esc(compShort(c))}</span><small>${nJogos(ms.length)}</small>`, corpo);
-  }).join('');
-}
-
 function allMatches() { return DB.competitions.flatMap((c) => c.matches.map((m) => ({ c, m }))); }
 
 function home() {
@@ -103,10 +87,10 @@ function home() {
   const c0 = DB.competitions.find((c) => c.matches.some(played));
   const head = (title, href, label) => `<div class="sh2"><h2>${title}</h2><a href="${href}">${label} ›</a></div>`;
   app.innerHTML = `${heroCard(all, t)}
-  <div class="compchips">${favOrder(DB.competitions).map((c) => `<a class="cchip" href="#/c/${c.id}">${EMB(26, c.id)}${esc(compShort(c))}${isFavC(c.id) ? '<i class="fav">★</i>' : ''}</a>`).join('')}</div>
+  <div class="compchips">${favOrder(DB.competitions).map((c, i) => `<a class="cchip ${i === 0 ? 'on' : ''}" href="#/c/${c.id}">${EMB(26, c.id)}${esc(compShort(c))}${isFavC(c.id) ? '<i class="fav">★</i>' : ''}</a>`).join('')}</div>
   ${followBlock()}${favBlock()}
-  <div class="cols"><div>${head(week.length ? 'Esta semana' : 'Próximos jogos', '#/jogos/proximos', 'Ver tudo')}${next.length ? porCompeticao('semana', next) : '<div class="empty">Ainda não há jogos marcados.</div>'}</div>
-  <div>${head('Últimos resultados', '#/jogos/resultados', 'Ver tudo')}${last.length ? porCompeticao('ultimos', last) : '<div class="empty">Ainda não há resultados.</div>'}</div>
+  <div class="cols"><div>${head(week.length ? 'Esta semana' : 'Próximos jogos', '#/jogos/proximos', 'Ver tudo')}${next.length ? byComp(next) : '<div class="empty">Ainda não há jogos marcados.</div>'}</div>
+  <div>${head('Últimos resultados', '#/jogos/resultados', 'Ver tudo')}${last.length ? byComp(last) : '<div class="empty">Ainda não há resultados.</div>'}</div>
   ${c0 ? `<div class="stand-col home-tab">${head('Classificação', `#/c/${c0.id}/classificacao`, esc(compShort(c0)))}<div class="mini">${tabela(c0)}</div></div>` : ''}</div>`;
 }
 
@@ -248,8 +232,6 @@ function equipas(c) {
   return '<div class="tgrid">' + [...c.teams].sort((a, b) => a.name.localeCompare(b.name, 'pt')).map((t) => `<div class="team go" data-go="${teamHref(c, t.id)}">${CREST(c, t.id, 38)}<div>${esc(t.name)}</div><button class="star ${f.includes(fKey(c.id, t.id)) ? 'on' : ''}" data-star="${fKey(c.id, t.id)}" aria-label="Seguir ${esc(t.name)}">★</button></div>`).join('') + '</div>';
 }
 
-const JOGOS_POR_VEZ = 12, jogosVer = { chave: '', n: JOGOS_POR_VEZ };
-document.addEventListener('click', (e) => { if (e.target.closest('[data-vermais]')) { jogosVer.n += JOGOS_POR_VEZ; const y = scrollY; route(); scrollTo(0, y); } });
 function jogosAll(mode, cf) {
   mode = mode === 'resultados' ? 'resultados' : 'proximos';
   const t = todayStr();
@@ -262,18 +244,8 @@ function jogosAll(mode, cf) {
     ? all.filter(({ m }) => !played(m) && (m.date || '9999') >= t).sort((a, b) => (a.m.date + a.m.time).localeCompare(b.m.date + b.m.time))
     : all.filter(({ m }) => played(m)).sort((a, b) => (b.m.date + b.m.time).localeCompare(a.m.date + a.m.time));
   const days = [...new Set(list.map(({ m }) => m.date))];
-  if (jogosVer.chave !== mode + '|' + cf) Object.assign(jogosVer, { chave: mode + '|' + cf, n: JOGOS_POR_VEZ });
-  let vistos = 0, resto = 0, blocos = '';
-  for (const d of days) {
-    const doDia = list.filter(({ m }) => m.date === d), mostra = [];
-    for (const k of new Set(doDia.map(({ c, m }) => c.id + '|' + (m.serie || '')))) {   // não parte um grupo a meio
-      const g = doDia.filter(({ c, m }) => c.id + '|' + (m.serie || '') === k);
-      if (vistos < jogosVer.n) { mostra.push(...g); vistos += g.length; } else resto += g.length;
-    }
-    if (mostra.length) blocos += `<div class="dh">${fmtDate(d)}</div>${byComp(mostra, true)}`;
-  }
   const body = list.length
-    ? blocos + (resto ? '<button type="button" class="vermais" data-vermais>Mostrar mais jogos</button>' : '')
+    ? days.map((d) => `<div class="dh">${fmtDate(d)}</div>${byComp(list.filter(({ m }) => m.date === d), true)}`).join('')
     : `<div class="empty">${mode === 'proximos' ? 'Ainda não há jogos marcados.' : 'Ainda não há resultados.'}</div>`;
   app.innerHTML = `<h1>Jogos</h1><p class="sub">${cf === 'minha' ? 'Jogos das equipas que segues' : cf === 'fav' ? 'Jogos dos teus campeonatos favoritos' : cf ? esc(DB.competitions.find((c) => c.id === cf).name) : 'Todas as competições'}, por data.</p>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${mode === 'proximos'}" data-go="#/jogos/proximos/${cf}">Próximos</button><button role="tab" aria-selected="${mode === 'resultados'}" data-go="#/jogos/resultados/${cf}">Resultados</button></div>
@@ -310,7 +282,7 @@ function conta() {
   <h2>Campeonatos favoritos</h2>
   <div class="cards">${compCards()}</div>
   <h2>Seguir equipas</h2>
-  ${favOrder(DB.competitions).filter((c) => c.teams.length).map((c) => grupo('seguir:' + c.id, false, `${EMB(26, c.id)}<span>${esc(compShort(c))}</span><small>${c.teams.length} equipas</small>`, equipas(c))).join('')}`;
+  ${DB.competitions.filter((c) => c.teams.length).map((c) => `<div class="dh">${esc(c.name)}</div>${equipas(c)}`).join('')}`;
 }
 
 
@@ -441,12 +413,11 @@ function procurar() {
 function procurarRes(q) {
   const box = document.getElementById('qr'); if (!box) return;
   const n = norm(q).trim();
-  const teams = []; DB.competitions.forEach((c) => c.teams.forEach((t) => { if (n && norm(t.name + ' ' + (t.short || '')).includes(n)) teams.push({ c, t }); }));
+  const teams = []; DB.competitions.forEach((c) => c.teams.forEach((t) => { if (!n || norm(t.name + ' ' + (t.short || '')).includes(n)) teams.push({ c, t }); }));
   const comps = DB.competitions.filter((c) => !n || norm(c.name).includes(n));
   teams.sort((a, b) => a.t.name.localeCompare(b.t.name, 'pt'));
   box.innerHTML = (comps.length ? `<div class="dh">Competições</div><div class="qlist">${comps.map((c) => `<a class="qi" href="#/c/${c.id}">${EMB(30, c.id)}<div class="qt">${esc(c.name)}</div><i>›</i></a>`).join('')}</div>` : '')
     + (teams.length ? `<div class="dh">Equipas</div><div class="qlist">${teams.slice(0, 60).map(({ c, t }) => `<a class="qi" href="${teamHref(c, t.id)}">${CREST(c, t.id, 30)}<div class="qt">${esc(t.name)}<small>${esc(compShort(c))}</small></div><i>›</i></a>`).join('')}</div>` : '')
-    + (!n ? '<div class="empty sm">Escreve o nome de uma equipa para a encontrares.</div>' : '')
     + (!teams.length && !comps.length ? `<div class="empty">Nada encontrado para "${esc(q)}". Experimenta outro nome.</div>` : '');
 }
 document.addEventListener('input', (e) => { if (e.target.id === 'q') procurarRes(e.target.value); });
@@ -551,7 +522,7 @@ async function refresh() {
     const y = window.scrollY; route(); window.scrollTo(0, y);
     const depois = jogosAssim();
     const mudou = [...depois].filter(([k, v]) => antes.get(k) !== v).map(([k]) => k);
-    mudou.forEach((k) => app.querySelectorAll(`a.match[href="${k}"]`).forEach((el) => { el.closest('details')?.setAttribute('open', ''); el.classList.add('novo'); setTimeout(() => el.classList.remove('novo'), 6000); }));
+    mudou.forEach((k) => app.querySelectorAll(`a.match[href="${k}"]`).forEach((el) => { el.classList.add('novo'); setTimeout(() => el.classList.remove('novo'), 6000); }));
     ptrSet('feito', PTR_ALTURA, true);
     await new Promise((r) => setTimeout(r, 1200));
   } catch {
