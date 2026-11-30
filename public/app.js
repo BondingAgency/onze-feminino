@@ -257,15 +257,27 @@ function motmPh(c, mo) {
   return p && p.ph ? `<span class="pph"><b>${esc(pinit(mo.name))}</b><img src="jogadoras/${esc(p.ph)}" alt="" onerror="this.remove()"></span>` : '';
 }
 
+// ===== Notícias: miniatura 16:9, título em duas linhas, uma linha de detalhes e uma só ação =====
+const haQuanto = (d) => {
+  if (!d) return '';
+  const dias = Math.round((new Date(todayStr() + 'T12:00') - new Date(d + 'T12:00')) / 864e5);
+  return dias === 0 ? 'hoje' : dias === 1 ? 'ontem' : dias > 1 && dias <= 30 ? `há ${dias} dias` : fmtDate(d);
+};
+const nFonte = (x) => x.source || ((String(x.summary || '').match(/Fonte:\s*([^.\n]+)/) || [])[1] || '').trim();
+const CAMPO_MINI = '<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="rgba(255,255,255,.32)" stroke-width=".8" aria-hidden="true"><rect x="8" y="7" width="144" height="76"/><path d="M80 7v76"/><circle cx="80" cy="45" r="15"/><path d="M8 25h22v40H8M152 25h-22v40h22M8 35h9v20H8M152 35h-9v20h9"/></svg>';
+// a miniatura é sempre 16:9; sem foto, leva o campo da identidade (nunca se estica nada)
+const nThumb = (x, lazy) => `<span class="nthumb ${x.img ? '' : 'sem'}">${x.img ? `<img src="${esc(x.img)}" alt="" ${lazy ? 'loading="lazy"' : ''}>${x.imgBy ? `<span class="nbadge">Foto: ${esc(x.imgBy)}</span>` : ''}` : CAMPO_MINI}</span>`;
+const nMeta = (x) => { const f = nFonte(x), partes = [f, x.tag, haQuanto(x.date)].filter(Boolean); return `<span class="nmeta">${f || x.tag ? `<i aria-hidden="true">${esc((f || x.tag)[0].toUpperCase())}</i>` : ''}<span>${partes.map(esc).join(' · ')}</span></span>`; };
+
 function noticia(id) {
   const x = (DB.news || []).find((n) => n.id === id);
   if (!x) { noticias(); return; }
-  app.innerHTML = `<a class="back" href="#/noticias">‹ Notícias</a><article class="nart">${x.img ? `<img src="${esc(x.img)}" alt="">` : ''}<div class="nk">${esc([x.date ? fmtDate(x.date) : '', x.tag || ''].filter(Boolean).join(' · '))}</div><h1>${esc(x.title || '')}</h1><p class="ns">${esc(x.summary || '')}</p></article>`;
+  app.innerHTML = `<a class="back" href="#/noticias">‹ Notícias</a><article class="nart">${nThumb(x)}<h1>${esc(x.title || '')}</h1>${nMeta(x)}<p class="ns">${esc(x.summary || '')}</p></article>`;
 }
 
 function noticias() {
   const n = [...(DB.news || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const card = (x) => `<a class="news" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : `href="#/noticias/${esc(x.id)}"`}>${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ''}<div class="nk">${esc(x.date ? fmtDate(x.date) : '')}</div><div class="nt">${esc(x.title || '')}</div></a>`;
+  const card = (x) => `<a class="news" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : `href="#/noticias/${esc(x.id)}"`}>${nThumb(x, true)}<span class="ntxt"><span class="nt">${esc(x.title || '')}</span>${nMeta(x)}</span></a>`;
   app.innerHTML = `<h1>Notícias</h1><p class="sub">O que se passa no futebol feminino.</p>${n.length ? `<div class="cols">${n.map(card).join('')}</div>` : '<div class="empty">Ainda não há notícias.</div>'}`;
 }
 
