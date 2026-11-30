@@ -8187,8 +8187,8 @@
           "id": "l2-6-6",
           "round": 6,
           "serie": "Série Sul",
-          "date": "2026-11-21",
-          "time": "15:00",
+          "date": "2026-12-08",
+          "time": "11:00",
           "home": "real-sc",
           "away": "sporting-cp-b",
           "hg": null,
@@ -12313,7 +12313,35 @@
           "home": "leixoes",
           "away": "tirsense",
           "hg": 3,
-          "ag": 2
+          "ag": 2,
+          "goals": [
+            {
+              "team": "home",
+              "min": "13",
+              "player": "Beatriz Pinto",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "49",
+              "player": "Margarida Almeida"
+            },
+            {
+              "team": "away",
+              "min": "69",
+              "player": "Ana Brandão"
+            },
+            {
+              "team": "away",
+              "min": "82",
+              "player": "Celina Cruz"
+            },
+            {
+              "team": "home",
+              "min": "90",
+              "player": "Maria Santos"
+            }
+          ]
         },
         {
           "id": "l3-n-17",
@@ -12324,7 +12352,14 @@
           "home": "fc-porto-b",
           "away": "fc-romariz",
           "hg": 1,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "22",
+              "player": "Joana Senra"
+            }
+          ]
         },
         {
           "id": "l3-n-18",
@@ -12363,7 +12398,34 @@
           "home": "guia-fc",
           "away": "estoril-praia",
           "hg": 5,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "9",
+              "player": "Diana Nunes"
+            },
+            {
+              "team": "home",
+              "min": "16",
+              "player": "Daniella Way"
+            },
+            {
+              "team": "home",
+              "min": "25",
+              "player": "Luísa Brito"
+            },
+            {
+              "team": "home",
+              "min": "60",
+              "player": "Daniella Way"
+            },
+            {
+              "team": "home",
+              "min": "84",
+              "player": "Tchaloda Man"
+            }
+          ]
         },
         {
           "id": "l3-s-18",
@@ -12374,7 +12436,19 @@
           "home": "academica-oaf",
           "away": "amora-fc",
           "hg": 1,
-          "ag": 1
+          "ag": 1,
+          "goals": [
+            {
+              "team": "away",
+              "min": "43",
+              "player": "Débora Santos"
+            },
+            {
+              "team": "home",
+              "min": "76",
+              "player": "Sony Costa"
+            }
+          ]
         },
         {
           "id": "l3-n-19",
@@ -13011,32 +13085,32 @@
           "table": [
             {
               "id": "ad-esposende",
-              "j": 5,
-              "v": 5,
+              "j": 6,
+              "v": 6,
               "e": 0,
               "d": 0,
-              "gm": 39,
+              "gm": 56,
               "gs": 1,
-              "pts": 15
-            },
-            {
-              "id": "cerveira",
-              "j": 5,
-              "v": 3,
-              "e": 1,
-              "d": 1,
-              "gm": 21,
-              "gs": 14,
-              "pts": 10
+              "pts": 18
             },
             {
               "id": "freiriz",
-              "j": 4,
-              "v": 3,
+              "j": 5,
+              "v": 4,
               "e": 1,
               "d": 0,
-              "gm": 10,
+              "gm": 16,
               "gs": 3,
+              "pts": 13
+            },
+            {
+              "id": "melgacense",
+              "j": 6,
+              "v": 3,
+              "e": 1,
+              "d": 2,
+              "gm": 17,
+              "gs": 16,
               "pts": 10
             },
             {
@@ -13050,14 +13124,14 @@
               "pts": 10
             },
             {
-              "id": "melgacense",
-              "j": 5,
-              "v": 2,
+              "id": "cerveira",
+              "j": 6,
+              "v": 3,
               "e": 1,
               "d": 2,
-              "gm": 15,
-              "gs": 15,
-              "pts": 7
+              "gm": 22,
+              "gs": 16,
+              "pts": 10
             },
             {
               "id": "arsenal-crespos",
@@ -13081,12 +13155,12 @@
             },
             {
               "id": "ilustre-caminha",
-              "j": 4,
+              "j": 6,
               "v": 0,
               "e": 0,
-              "d": 4,
+              "d": 6,
               "gm": 1,
-              "gs": 24,
+              "gs": 47,
               "pts": 0
             }
           ]
@@ -13115,6 +13189,16 @@
               "pts": 13
             },
             {
+              "id": "rio-ave-b",
+              "j": 6,
+              "v": 4,
+              "e": 1,
+              "d": 1,
+              "gm": 28,
+              "gs": 6,
+              "pts": 13
+            },
+            {
               "id": "fc-ferreirense",
               "j": 6,
               "v": 4,
@@ -13123,16 +13207,6 @@
               "gm": 18,
               "gs": 14,
               "pts": 12
-            },
-            {
-              "id": "rio-ave-b",
-              "j": 5,
-              "v": 3,
-              "e": 1,
-              "d": 1,
-              "gm": 22,
-              "gs": 6,
-              "pts": 10
             },
             {
               "id": "destreza-e-aventura",
@@ -13146,12 +13220,12 @@
             },
             {
               "id": "uds-roriz",
-              "j": 5,
+              "j": 6,
               "v": 1,
               "e": 0,
-              "d": 4,
+              "d": 5,
               "gm": 4,
-              "gs": 12,
+              "gs": 18,
               "pts": 3
             },
             {
@@ -13220,6 +13294,16 @@
               "pts": 10
             },
             {
+              "id": "ermesinde-1936",
+              "j": 6,
+              "v": 2,
+              "e": 1,
+              "d": 3,
+              "gm": 10,
+              "gs": 11,
+              "pts": 7
+            },
+            {
               "id": "castelo-da-maia",
               "j": 6,
               "v": 2,
@@ -13240,23 +13324,13 @@
               "pts": 5
             },
             {
-              "id": "ermesinde-1936",
-              "j": 5,
-              "v": 1,
-              "e": 1,
-              "d": 3,
-              "gm": 4,
-              "gs": 11,
-              "pts": 4
-            },
-            {
               "id": "freamunde",
-              "j": 5,
+              "j": 6,
               "v": 0,
               "e": 0,
-              "d": 5,
+              "d": 6,
               "gm": 1,
-              "gs": 46,
+              "gs": 52,
               "pts": 0
             }
           ]
@@ -13401,22 +13475,22 @@
             },
             {
               "id": "fc-arouca",
-              "j": 5,
-              "v": 1,
+              "j": 6,
+              "v": 2,
               "e": 0,
               "d": 4,
-              "gm": 6,
+              "gm": 7,
               "gs": 12,
-              "pts": 3
+              "pts": 6
             },
             {
               "id": "rio-mau-fc",
-              "j": 5,
+              "j": 6,
               "v": 1,
               "e": 0,
-              "d": 4,
+              "d": 5,
               "gm": 3,
-              "gs": 24,
+              "gs": 25,
               "pts": 3
             },
             {
@@ -13434,6 +13508,16 @@
         {
           "name": "Série F",
           "table": [
+            {
+              "id": "cadima",
+              "j": 6,
+              "v": 4,
+              "e": 2,
+              "d": 0,
+              "gm": 17,
+              "gs": 3,
+              "pts": 14
+            },
             {
               "id": "gd-ilha",
               "j": 6,
@@ -13455,16 +13539,6 @@
               "pts": 12
             },
             {
-              "id": "cadima",
-              "j": 5,
-              "v": 3,
-              "e": 2,
-              "d": 0,
-              "gm": 9,
-              "gs": 2,
-              "pts": 11
-            },
-            {
               "id": "academico",
               "j": 6,
               "v": 3,
@@ -13476,13 +13550,13 @@
             },
             {
               "id": "ad-estacao",
-              "j": 5,
-              "v": 2,
+              "j": 6,
+              "v": 3,
               "e": 0,
               "d": 3,
-              "gm": 8,
+              "gm": 14,
               "gs": 7,
-              "pts": 6
+              "pts": 9
             },
             {
               "id": "ud-turquel",
@@ -13506,12 +13580,12 @@
             },
             {
               "id": "cd-gouveia",
-              "j": 4,
+              "j": 6,
               "v": 0,
               "e": 1,
-              "d": 3,
-              "gm": 2,
-              "gs": 19,
+              "d": 5,
+              "gm": 3,
+              "gs": 33,
               "pts": 1
             }
           ]
@@ -13615,6 +13689,16 @@
               "pts": 18
             },
             {
+              "id": "est-amadora",
+              "j": 6,
+              "v": 4,
+              "e": 1,
+              "d": 1,
+              "gm": 13,
+              "gs": 4,
+              "pts": 13
+            },
+            {
               "id": "leoes-porto-salvo",
               "j": 6,
               "v": 4,
@@ -13623,16 +13707,6 @@
               "gm": 21,
               "gs": 12,
               "pts": 12
-            },
-            {
-              "id": "est-amadora",
-              "j": 5,
-              "v": 3,
-              "e": 1,
-              "d": 1,
-              "gm": 8,
-              "gs": 4,
-              "pts": 10
             },
             {
               "id": "fc-alverca",
@@ -13645,6 +13719,16 @@
               "pts": 10
             },
             {
+              "id": "vc-pico-da-pedra",
+              "j": 6,
+              "v": 2,
+              "e": 1,
+              "d": 3,
+              "gm": 8,
+              "gs": 5,
+              "pts": 7
+            },
+            {
               "id": "sacavenense",
               "j": 6,
               "v": 2,
@@ -13655,33 +13739,23 @@
               "pts": 6
             },
             {
-              "id": "vc-pico-da-pedra",
-              "j": 5,
-              "v": 1,
-              "e": 1,
-              "d": 3,
-              "gm": 5,
-              "gs": 5,
-              "pts": 4
-            },
-            {
               "id": "santa-clara",
-              "j": 5,
+              "j": 6,
               "v": 1,
               "e": 0,
-              "d": 4,
+              "d": 5,
               "gm": 6,
-              "gs": 26,
+              "gs": 29,
               "pts": 3
             },
             {
               "id": "cac",
-              "j": 5,
+              "j": 6,
               "v": 0,
               "e": 1,
-              "d": 4,
+              "d": 5,
               "gm": 6,
-              "gs": 20,
+              "gs": 25,
               "pts": 1
             }
           ]
@@ -13711,13 +13785,13 @@
             },
             {
               "id": "lusitano-gc",
-              "j": 4,
-              "v": 2,
+              "j": 5,
+              "v": 3,
               "e": 1,
               "d": 1,
-              "gm": 9,
-              "gs": 7,
-              "pts": 7
+              "gm": 14,
+              "gs": 8,
+              "pts": 10
             },
             {
               "id": "barreirense",
@@ -13751,12 +13825,12 @@
             },
             {
               "id": "olimpico-montijo",
-              "j": 4,
+              "j": 5,
               "v": 0,
               "e": 0,
-              "d": 4,
-              "gm": 3,
-              "gs": 40,
+              "d": 5,
+              "gm": 4,
+              "gs": 45,
               "pts": 0
             }
           ]
@@ -20366,7 +20440,25 @@
           "home": "ad-esposende",
           "away": "porto-dave",
           "hg": 3,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "21",
+              "player": "Susana Sá",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "30",
+              "player": "Catarina Costa"
+            },
+            {
+              "team": "home",
+              "min": "67",
+              "player": "Jéssica Junior"
+            }
+          ]
         },
         {
           "id": "l4-b-19",
@@ -20439,7 +20531,49 @@
           "home": "rio-ave-b",
           "away": "ad-varzea-fc",
           "hg": 8,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "1",
+              "player": "Leonor Araújo"
+            },
+            {
+              "team": "home",
+              "min": "23",
+              "player": "Érica Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "26",
+              "player": "Leonor Araújo"
+            },
+            {
+              "team": "home",
+              "min": "58",
+              "player": "Leonor Araújo"
+            },
+            {
+              "team": "home",
+              "min": "60",
+              "player": "Beatriz Taveira"
+            },
+            {
+              "team": "home",
+              "min": "63",
+              "player": "Érica Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "81",
+              "player": "Marta Carecho"
+            },
+            {
+              "team": "home",
+              "min": "87",
+              "player": "Marta Carecho"
+            }
+          ]
         },
         {
           "id": "l4-b-22",
@@ -20497,8 +20631,43 @@
           "time": "15:00",
           "home": "ermesinde-1936",
           "away": "freamunde",
-          "hg": null,
-          "ag": null
+          "hg": 6,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "23",
+              "player": "Patrícia Santos",
+              "note": "autogolo"
+            },
+            {
+              "team": "home",
+              "min": "29",
+              "player": "Rafaela Costa"
+            },
+            {
+              "team": "home",
+              "min": "37",
+              "player": "Mariana Vieira",
+              "note": "autogolo"
+            },
+            {
+              "team": "home",
+              "min": "59",
+              "player": "Inês Santos"
+            },
+            {
+              "team": "home",
+              "min": "68",
+              "player": "Rafaela Costa"
+            },
+            {
+              "team": "home",
+              "min": "88",
+              "player": "Júlia Pesqueira",
+              "note": "penálti"
+            }
+          ]
         },
         {
           "id": "l4-c-22",
@@ -20509,7 +20678,34 @@
           "home": "castelo-da-maia",
           "away": "nogueirense-fc",
           "hg": 1,
-          "ag": 4
+          "ag": 4,
+          "goals": [
+            {
+              "team": "away",
+              "min": "9",
+              "player": "Inês Torres"
+            },
+            {
+              "team": "home",
+              "min": "10",
+              "player": "Ludvina Rodrigues"
+            },
+            {
+              "team": "away",
+              "min": "14",
+              "player": "Nina Cruz"
+            },
+            {
+              "team": "away",
+              "min": "48",
+              "player": "Nina Cruz"
+            },
+            {
+              "team": "away",
+              "min": "68",
+              "player": "Ana Silveira"
+            }
+          ]
         },
         {
           "id": "l4-c-23",
@@ -20520,7 +20716,29 @@
           "home": "fc-romariz-b",
           "away": "ud-lavrense",
           "hg": 2,
-          "ag": 2
+          "ag": 2,
+          "goals": [
+            {
+              "team": "home",
+              "min": "6",
+              "player": "Ines Pinho"
+            },
+            {
+              "team": "away",
+              "min": "8",
+              "player": "Sara Vilela"
+            },
+            {
+              "team": "away",
+              "min": "26",
+              "player": "Maria Abreu"
+            },
+            {
+              "team": "home",
+              "min": "51",
+              "player": "Ines Pinho"
+            }
+          ]
         },
         {
           "id": "l4-c-24",
@@ -20549,7 +20767,30 @@
           "home": "boavista-fc",
           "away": "ad-marco-09",
           "hg": 0,
-          "ag": 4
+          "ag": 4,
+          "goals": [
+            {
+              "team": "away",
+              "min": "2",
+              "player": "Carolina Carvalho"
+            },
+            {
+              "team": "away",
+              "min": "31",
+              "player": "Adriana Freitas"
+            },
+            {
+              "team": "away",
+              "min": "65",
+              "player": "Carolina Carvalho"
+            },
+            {
+              "team": "away",
+              "min": "70",
+              "player": "Adriana Freitas",
+              "note": "penálti"
+            }
+          ]
         },
         {
           "id": "l4-d-23",
@@ -20723,7 +20964,51 @@
           "home": "cd-loureiro",
           "away": "lusitania-de-lourosa",
           "hg": 0,
-          "ag": 8
+          "ag": 8,
+          "goals": [
+            {
+              "team": "away",
+              "min": "9",
+              "player": "Ana Silva"
+            },
+            {
+              "team": "away",
+              "min": "13",
+              "player": "Flávia Marinho"
+            },
+            {
+              "team": "away",
+              "min": "18",
+              "player": "Ana Silva"
+            },
+            {
+              "team": "away",
+              "min": "45",
+              "player": "Flávia Marinho"
+            },
+            {
+              "team": "away",
+              "min": "53",
+              "player": "Ana Ferreira",
+              "note": "penálti"
+            },
+            {
+              "team": "away",
+              "min": "59",
+              "player": "Beatriz Barroso",
+              "note": "penálti"
+            },
+            {
+              "team": "away",
+              "min": "63",
+              "player": "Flávia Marinho"
+            },
+            {
+              "team": "away",
+              "min": "70",
+              "player": "Flávia Marinho"
+            }
+          ]
         },
         {
           "id": "l4-f-20",
@@ -20733,8 +21018,40 @@
           "time": "15:00",
           "home": "ad-estacao",
           "away": "cd-gouveia",
-          "hg": null,
-          "ag": null
+          "hg": 6,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "6",
+              "player": "Inês Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "61",
+              "player": "Catarina Brito"
+            },
+            {
+              "team": "home",
+              "min": "80",
+              "player": "Inês Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "82",
+              "player": "Inês Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "87",
+              "player": "Inês Gonçalves"
+            },
+            {
+              "team": "home",
+              "min": "90",
+              "player": "Diana Coelho"
+            }
+          ]
         },
         {
           "id": "l4-f-21",
@@ -20745,7 +21062,30 @@
           "home": "adrc-vasco-da-gama",
           "away": "ud-turquel",
           "hg": 4,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "14",
+              "player": "Maria Cunha"
+            },
+            {
+              "team": "home",
+              "min": "30",
+              "player": "Luana Ferreira",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "51",
+              "player": "Matilde Violante"
+            },
+            {
+              "team": "home",
+              "min": "55",
+              "player": "Luana Ferreira"
+            }
+          ]
         },
         {
           "id": "l4-f-22",
@@ -20860,7 +21200,29 @@
           "home": "ouriquense",
           "away": "ar-porto-alto",
           "hg": 3,
-          "ag": 1
+          "ag": 1,
+          "goals": [
+            {
+              "team": "away",
+              "min": "28",
+              "player": "Emily Silva"
+            },
+            {
+              "team": "home",
+              "min": "50",
+              "player": "Juliana Roldão"
+            },
+            {
+              "team": "home",
+              "min": "73",
+              "player": "Beatriz Ferreira"
+            },
+            {
+              "team": "home",
+              "min": "90+4",
+              "player": "Beatriz Ferreira"
+            }
+          ]
         },
         {
           "id": "l4-g-18",
@@ -20923,8 +21285,36 @@
           "time": "15:00",
           "home": "cac",
           "away": "est-amadora",
-          "hg": null,
-          "ag": null
+          "hg": 0,
+          "ag": 5,
+          "goals": [
+            {
+              "team": "away",
+              "min": "26",
+              "player": "Raquel Leitão"
+            },
+            {
+              "team": "away",
+              "min": "42",
+              "player": "Daniela Bernardes",
+              "note": "autogolo"
+            },
+            {
+              "team": "away",
+              "min": "65",
+              "player": "Catarina Gouveia"
+            },
+            {
+              "team": "away",
+              "min": "66",
+              "player": "Carina Brandão"
+            },
+            {
+              "team": "away",
+              "min": "81",
+              "player": "Catarina Gouveia"
+            }
+          ]
         },
         {
           "id": "l4-h-22",
@@ -20963,7 +21353,31 @@
           "home": "casa-pia-ac",
           "away": "leoes-porto-salvo",
           "hg": 4,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "17",
+              "player": "Vitória Almeida",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "37",
+              "player": "Ilaria D´Intino",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "45+2",
+              "player": "Vitória Almeida"
+            },
+            {
+              "team": "home",
+              "min": "73",
+              "player": "Carolina Beckert"
+            }
+          ]
         },
         {
           "id": "l4-i-15",
@@ -20974,7 +21388,29 @@
           "home": "barreirense",
           "away": "seixal-clube-1925",
           "hg": 2,
-          "ag": 2
+          "ag": 2,
+          "goals": [
+            {
+              "team": "away",
+              "min": "27",
+              "player": "Joana Ramos"
+            },
+            {
+              "team": "home",
+              "min": "45+1",
+              "player": "Daniela Cardoso"
+            },
+            {
+              "team": "home",
+              "min": "53",
+              "player": "Fábia de Almeida"
+            },
+            {
+              "team": "away",
+              "min": "73",
+              "player": "Joseane Lourenço"
+            }
+          ]
         },
         {
           "id": "l4-i-16",
@@ -20997,7 +21433,29 @@
           "home": "racing-power-fc-b",
           "away": "belenenses",
           "hg": 4,
-          "ag": 0
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "23",
+              "player": "Motunrayo Ezekiel"
+            },
+            {
+              "team": "home",
+              "min": "60",
+              "player": "Inês Oliveira"
+            },
+            {
+              "team": "home",
+              "min": "65",
+              "player": "Alexandra Monteiro"
+            },
+            {
+              "team": "home",
+              "min": "84",
+              "player": "Luriane Tavares"
+            }
+          ]
         },
         {
           "id": "l4-a-21",
@@ -21007,19 +21465,139 @@
           "time": "20:30",
           "home": "ilustre-caminha",
           "away": "ad-esposende",
-          "hg": null,
-          "ag": null
+          "hg": 0,
+          "ag": 17,
+          "goals": [
+            {
+              "team": "away",
+              "min": "10",
+              "player": "Beatriz Couto"
+            },
+            {
+              "team": "away",
+              "min": "20",
+              "player": "Jéssica Junior"
+            },
+            {
+              "team": "away",
+              "min": "21",
+              "player": "Beatriz Couto"
+            },
+            {
+              "team": "away",
+              "min": "27",
+              "player": "Carolina Durães"
+            },
+            {
+              "team": "away",
+              "min": "29",
+              "player": "Lara Peres"
+            },
+            {
+              "team": "away",
+              "min": "31",
+              "player": "Joana Sousa"
+            },
+            {
+              "team": "away",
+              "min": "41",
+              "player": "Lara Peres"
+            },
+            {
+              "team": "away",
+              "min": "43",
+              "player": "Jéssica Junior"
+            },
+            {
+              "team": "away",
+              "min": "46",
+              "player": "Joana Sousa"
+            },
+            {
+              "team": "away",
+              "min": "51",
+              "player": "Joana Sousa"
+            },
+            {
+              "team": "away",
+              "min": "52",
+              "player": "Filipa Peres"
+            },
+            {
+              "team": "away",
+              "min": "57",
+              "player": "Beatriz Couto"
+            },
+            {
+              "team": "away",
+              "min": "61",
+              "player": "Joana Sousa"
+            },
+            {
+              "team": "away",
+              "min": "71",
+              "player": "Carolina Loureiro"
+            },
+            {
+              "team": "away",
+              "min": "73",
+              "player": "Daniela Silva"
+            },
+            {
+              "team": "away",
+              "min": "74",
+              "player": "Joana Sousa"
+            },
+            {
+              "team": "away",
+              "min": "83",
+              "player": "Catarina Costa"
+            }
+          ]
         },
         {
           "id": "l4-a-22",
           "round": 4,
           "serie": "Série A",
           "date": "2026-11-28",
-          "time": "15:00",
+          "time": "18:30",
           "home": "freiriz",
           "away": "ilustre-caminha",
-          "hg": null,
-          "ag": null
+          "hg": 6,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "8",
+              "player": "Soraia Silva"
+            },
+            {
+              "team": "home",
+              "min": "16",
+              "player": "Gabriela Martins"
+            },
+            {
+              "team": "home",
+              "min": "29",
+              "player": "Clara Lopes"
+            },
+            {
+              "team": "home",
+              "min": "59",
+              "player": "Cléa Castro"
+            },
+            {
+              "team": "home",
+              "min": "62",
+              "player": "Clara Lopes",
+              "note": "penálti"
+            },
+            {
+              "team": "home",
+              "min": "65",
+              "player": "Adriana Azevedo"
+            }
+          ]
         },
         {
           "id": "l4-a-23",
@@ -21029,8 +21607,25 @@
           "time": "18:00",
           "home": "cerveira",
           "away": "melgacense",
-          "hg": null,
-          "ag": null
+          "hg": 1,
+          "ag": 2,
+          "goals": [
+            {
+              "team": "home",
+              "min": "5",
+              "player": "Margarida Gonçalves"
+            },
+            {
+              "team": "away",
+              "min": "15",
+              "player": "Beatriz Gomes"
+            },
+            {
+              "team": "away",
+              "min": "56",
+              "player": "Bruna Domingues"
+            }
+          ]
         },
         {
           "id": "l4-b-23",
@@ -21040,8 +21635,40 @@
           "time": "15:00",
           "home": "rio-ave-b",
           "away": "uds-roriz",
-          "hg": null,
-          "ag": null
+          "hg": 6,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "25",
+              "player": "Inês Sousa"
+            },
+            {
+              "team": "home",
+              "min": "44",
+              "player": "Inês Sousa"
+            },
+            {
+              "team": "home",
+              "min": "60",
+              "player": "Lara Ferreira"
+            },
+            {
+              "team": "home",
+              "min": "69",
+              "player": "Leonor Rodrigues"
+            },
+            {
+              "team": "home",
+              "min": "89",
+              "player": "Anamar Pereira"
+            },
+            {
+              "team": "home",
+              "min": "90+4",
+              "player": "Anamar Pereira"
+            }
+          ]
         },
         {
           "id": "l4-e-23",
@@ -21051,8 +21678,15 @@
           "time": "15:00",
           "home": "fc-arouca",
           "away": "rio-mau-fc",
-          "hg": null,
-          "ag": null
+          "hg": 1,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "41",
+              "player": "Ana Santos"
+            }
+          ]
         },
         {
           "id": "l4-f-24",
@@ -21062,8 +21696,56 @@
           "time": "15:00",
           "home": "cadima",
           "away": "cd-gouveia",
-          "hg": null,
-          "ag": null
+          "hg": 8,
+          "ag": 1,
+          "goals": [
+            {
+              "team": "home",
+              "min": "5",
+              "player": "Ana Brito"
+            },
+            {
+              "team": "home",
+              "min": "9",
+              "player": "Mariana Ferreira"
+            },
+            {
+              "team": "home",
+              "min": "12",
+              "player": "Beatriz Rodrigues"
+            },
+            {
+              "team": "home",
+              "min": "25",
+              "player": "Mariana Ferreira"
+            },
+            {
+              "team": "home",
+              "min": "28",
+              "player": "Inês Branquinho",
+              "note": "autogolo"
+            },
+            {
+              "team": "home",
+              "min": "38",
+              "player": "Ana Brito"
+            },
+            {
+              "team": "home",
+              "min": "74",
+              "player": "Joana Santos"
+            },
+            {
+              "team": "away",
+              "min": "81",
+              "player": "Lilou Bafoil"
+            },
+            {
+              "team": "home",
+              "min": "87",
+              "player": "Nani Oliveira"
+            }
+          ]
         },
         {
           "id": "l4-h-24",
@@ -21073,8 +21755,25 @@
           "time": "16:00",
           "home": "vc-pico-da-pedra",
           "away": "santa-clara",
-          "hg": null,
-          "ag": null
+          "hg": 3,
+          "ag": 0,
+          "goals": [
+            {
+              "team": "home",
+              "min": "4",
+              "player": "Inês Amorim"
+            },
+            {
+              "team": "home",
+              "min": "60",
+              "player": "Matilde Brito"
+            },
+            {
+              "team": "home",
+              "min": "77",
+              "player": "Sara Almeida"
+            }
+          ]
         },
         {
           "id": "l4-i-18",
@@ -21084,8 +21783,42 @@
           "time": "15:00",
           "home": "olimpico-montijo",
           "away": "lusitano-gc",
-          "hg": null,
-          "ag": null
+          "hg": 1,
+          "ag": 5,
+          "goals": [
+            {
+              "team": "away",
+              "min": "3",
+              "player": "Leonor Alves",
+              "note": "autogolo"
+            },
+            {
+              "team": "away",
+              "min": "10",
+              "player": "Jéssica Pacheco"
+            },
+            {
+              "team": "home",
+              "min": "31",
+              "player": "Brenda Reis"
+            },
+            {
+              "team": "away",
+              "min": "33",
+              "player": "Jéssica Pacheco",
+              "note": "penálti"
+            },
+            {
+              "team": "away",
+              "min": "41",
+              "player": "Jéssica Pacheco"
+            },
+            {
+              "team": "away",
+              "min": "90",
+              "player": "Matilde Mourato"
+            }
+          ]
         },
         {
           "id": "l4-a-24",
